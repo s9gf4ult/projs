@@ -1,15 +1,32 @@
 {-# LANGUAGE BlockArguments #-}
 
 module Main where
+import Data.List
+import Data.Functor
+import Data.Foldable
+
+weights :: [Double]
+weights = [2.6, 1.7, 1.5, 1]
+
+sublists :: [a] -> [[a]]
+sublists [] = []
+sublists (a:as) =
+  let s = sublists as
+  in [[a]] ++ s ++ (fmap (a :) s)
+
+dumbbell :: [[Double]] -> [(Double, String)]
+dumbbell ws = sortOn fst $ ws <&> \w ->
+  let
+    dbw = 1.5 + sum w * 2
+    wlist = intercalate " + " $ show <$> (sortBy (flip compare) w)
+    str = show dbw ++ " = (" ++ wlist ++ ")*2 + 1.5"
+  in (dbw, str)
 
 
-newtype It a = It a
-
-g :: ()
-g =
-  let It be = It id
-  in do be do be do ()
 
 main :: IO ()
 main = do
-  print "kek"
+  let s = sublists weights
+  print $ length s
+  for_ (dumbbell s) $ \ (_, str) ->
+    putStrLn str

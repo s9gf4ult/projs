@@ -5,4 +5,4 @@ edition = "2021"
 
 [dependencies]
 crossterm = "0.27" # Use the latest version if needed
-rand = "0.8"      # Use the latest version if needed
+rand = "0.9"      # Use the latest version if needed
